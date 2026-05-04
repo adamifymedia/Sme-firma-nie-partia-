@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekonštrukcie na kľúč – Bratislava a okolie</title>
+  <meta name="description" content="Rekonštrukcie bytov a domov na kľúč. Bratislava, Trnava a okolie. Zavolajte a dohodneme sa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111110;
+      --white: #F5F4F0;
+      --orange: #E85D04;
+      --orange-dark: #C94F00;
+      --gray: #6B6B68;
+      --light: #EDECEA;
+      --border: #D8D6D0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      font-size: 17px;
+      line-height: 1.55;
+      /* Bottom padding so sticky CTA doesn't cover content */
+      padding-bottom: 80px;
+    }
+
+    /* ─── STICKY BOTTOM CTA ─── */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--orange);
+      padding: 0;
+    }
+    .sticky-cta a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 18px 24px;
+      transition: background 0.15s;
+    }
+    .sticky-cta a:hover { background: var(--orange-dark); }
+    .sticky-cta svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--black);
+      color: var(--white);
+      padding: 56px 24px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -40px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: var(--orange);
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .hero-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.4rem, 9vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      font-size: 1.1rem;
+      color: #C5C3BC;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 16px 28px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .hero-cta:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .hero-cta svg { width: 20px; height: 20px; }
+    .hero-phone {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #888880;
+    }
+    .hero-phone a { color: #ADABA3; text-decoration: none; }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 52px 24px; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+    }
+
+    /* ─── SERVICES ─── */
+    .services { background: var(--light); border-top: 2px solid var(--border); }
+    .service-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      padding: 24px 20px 20px;
+      margin-bottom: 14px;
+    }
+    .service-card:last-of-type { margin-bottom: 0; }
+    .service-icon {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .service-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      font-size: 0.95rem;
+      color: var(--gray);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      transition: background 0.15s;
+    }
+    .card-cta:hover { background: var(--orange); }
+    .card-cta svg { width: 16px; height: 16px; }
+
+    /* ─── WHY ─── */
+    .why { border-top: 2px solid var(--border); }
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .why-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .why-list li:first-child { border-top: 1px solid var(--border); }
+    .why-check {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      background: var(--orange);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .why-check svg { width: 14px; height: 14px; }
+
+    /* ─── HOW ─── */
+    .how { background: var(--black); color: var(--white); border-top: none; }
+    .how h2 { color: var(--white); }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      counter-reset: step;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid #2A2A28;
+      counter-increment: step;
+    }
+    .step:first-child { border-top: 1px solid #2A2A28; }
+    .step-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 36px;
+    }
+    .step-num::before { content: counter(step, decimal-leading-zero); }
+    .step-text {
+      padding-top: 6px;
+    }
+    .step-text strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+    .step-text span {
+      font-size: 0.9rem;
+      color: #888880;
+    }
+
+    /* ─── BOTTOM CTA SECTION ─── */
+    .cta-section {
+      background: var(--orange);
+      padding: 52px 24px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+    .cta-section p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+    .cta-section a.big-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--orange);
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 18px 32px;
+      transition: transform 0.1s;
+    }
+    .cta-section a.big-call:hover { transform: scale(1.02); }
+    .cta-section a.big-call svg { width: 22px; height: 22px; }
+    .cta-section .area-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      color: #555550;
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 22px 24px;
+      border-top: none;
+    }
+    footer a { color: #666660; text-decoration: none; }
+
+    /* ─── DESKTOP TWEAKS ─── */
+    @media (min-width: 640px) {
+      .hero { padding: 80px 48px 72px; }
+      section { padding: 64px 48px; }
+      .service-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .service-card { margin-bottom: 0; }
+    }
+    @media (min-width: 900px) {
+      .service-cards { grid-template-columns: repeat(3, 1fr); }
+      .hero { padding: 100px 64px 88px; }
+      section { padding: 80px 64px; max-width: 900px; margin: 0 auto; }
+      .services, .cta-section, .how, footer { max-width: none; }
+      .services > *, .how > *, .cta-section > * { max-width: 860px; margin-left: auto; margin-right: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-label">Bratislava · Trnava · Okolie</span>
+    <h1>Rekonštrukcie<br>a stavebné práce<br><span>na kľúč</span></h1>
+    <p>Poviete čo potrebujete. My to spravíme od začiatku do konca. Jeden človek, jedna dohoda, žiadne starosti.</p>
+    <a class="hero-cta" href="tel:0952196007">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" /></svg>
+      Zavolať teraz
+    </a>
+    <span class="hero-phone">alebo nás nájdete na <a href="tel:0952196007">0952 196 007</a></span>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <p class="section-label">Čo robíme</p>
+    <h2>Čo potrebujete spraviť?</h2>
+    <div class="service-cards">
+
+      <div class="service-card">
+        <span class="service-icon">🏠</span>
+        <h3>Rekonštrukcia bytu alebo domu</h3>
+        <p>Celá rekonštrukcia od búrania po odovzdanie. Nerieši to viac firiem – rieši to jeden tím.</p>
+        <a class="card-cta" href="tel:0952196007">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" /></svg>
+          Zavolať
+        </a>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">🚿</span>
+        <h3>Kúpeľňa, obklady, dlažby</h3>
+        <p>Robíme kúpeľne na mieru – obklady, dlažby, terasy, aj vonkajšie zámkové dlažby.</p>
+        <a class="card-cta" href="tel:0952196007">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" /></svg>
+          Zavolať
+        </a>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">🧱</span>
+        <h3>Menšie stavebné práce</h3>
+        <p>Maľovanie, omietky, stierky, podlahy, zateplenie, betónáže, výkopy. Povedzte čo treba.</p>
+        <a class="card-cta" href="tel:0952196007">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" /></svg>
+          Zavolať
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <p class="section-label">Prečo sa ozvať</p>
+    <h2>Čo dostanete</h2>
+    <ul class="why-list">
+      <li>
+        <span class="why-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>
+        <span>Všetko riešite s jedným človekom – žiadne koordinovanie viac firiem</span>
+      </li>
+      <li>
+        <span class="why-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>
+        <span>Robíme na zmluvu – žiadne ústne dohody, máte čierne na bielom</span>
+      </li>
+      <li>
+        <span class="why-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>
+        <span>Dávame záruku na odvedené práce</span>
+      </li>
+      <li>
+        <span class="why-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>
+        <span>Máme fotky reálnych prác – môžete vidieť čo robíme</span>
+      </li>
+      <li>
+        <span class="why-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>
+        <span>Pôsobíme v Bratislave, Trnave a okolí</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- HOW -->
+  <section class="how">
+    <p class="section-label" style="color:#555550;">Ako to prebieha</p>
+    <h2>Jednoduché</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num"></span>
+        <div class="step-text">
+          <strong>Zavoláte</strong>
+          <span>Jeden hovor stačí</span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num"></span>
+        <div class="step-text">
+          <strong>Poviete čo potrebujete</strong>
+          <span>Stačí vedieť čo chcete dosiahnuť, detaily doriešime spolu</span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num"></span>
+        <div class="step-text">
+          <strong>Dohodneme sa</strong>
+          <span>Povieme vám reálny postup, cenu a termín</span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num"></span>
+        <div class="step-text">
+          <strong>Spraví sa</strong>
+          <span>My to odvedieme, vy nemusíte riešiť nič navyše</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="cta-section">
+    <h2>Zavolajte a povedzte čo potrebujete</h2>
+    <p>Povieme vám reálne možnosti. Bez záväzkov.</p>
+    <a class="big-call" href="tel:0952196007">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" /></svg>
+      0952 196 007
+    </a>
+    <p class="area-note">Bratislava · Trnava · Okolie</p>
+  </section>
+
+  <footer>
+    Stavebná firma · Bratislava a okolie · <a href="tel:0952196007">0952 196 007</a>
+  </footer>
+
+  <!-- STICKY BOTTOM BAR -->
+  <div class="sticky-cta">
+    <a href="tel:0952196007">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" /></svg>
+      Zavolať – 0952 196 007
+    </a>
+  </div>
+
+</body>
+</html>
